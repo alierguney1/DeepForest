@@ -73,3 +73,15 @@ For the tree detection model cite:
 For the bird detection model cite:
 
 [Weinstein, B.G., L. Garner, V.R. Saccomanno, A. Steinkraus, A. Ortega, K. Brush, G.M. Yenni, A.E. McKellar, R. Converse, C.D. Lippitt, A. Wegmann, N.D. Holmes, A.J. Edney, T. Hart, M.J. Jessopp, R.H. Clarke, D. Marchowski, H. Senyondo, R. Dotson, E.P. White, P. Frederick, S.K.M. Ernest. 2022. A general deep learning model for bird detection in high‐resolution airborne imagery. Ecological Applications: e2694 https://doi.org/10.1002/eap.2694](https://doi.org/10.1002/eap.2694)
+
+## Optional Nace Drex vision QA (`deepforest.nace_qa`)
+
+`src/deepforest/nace_qa.py` crops a tree-crown box (with 25% context and the box drawn in red), sends a small JPEG to Nace Drex Max v2.5 and returns `agac_tepesi_var_mi`, `kutu_isabetli_mi`, `karar` (`dogru`, `kutu_kaymali`, `yanlis_pozitif`, `belirsiz`). It is a pre-triage helper for active learning and never changes labels by itself. Requires `pillow`; API key only from `NACE_API_KEY` (never stored or logged).
+
+```python
+from deepforest.nace_qa import triage_crop
+triage_crop("tile.jpg", [xmin, ymin, xmax, ymax])  # -> {"ok": True, "karar": "dogru", ...}
+```
+```bash
+python -m deepforest.nace_qa tile.jpg --box 10,10,120,120 --dry-run
+```
